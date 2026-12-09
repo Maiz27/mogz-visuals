@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import SectionTitle from './SectionTitle';
+import { useInviteClock } from './InviteClock';
 import { INVITE, VIP_TABLES, type VipTable } from '@/lib/invite';
 
 const CHAIRS = Array.from({ length: 8 }, (_, i) => {
@@ -74,6 +75,7 @@ const SeatingSection = () => {
   // Listed by number, whichever half the table is on.
   const assigned = VIP_TABLES.filter((t) => t.reservedFor).sort((a, b) => a.number - b.number);
   const reception = INVITE.events.find((e) => e.id === 'reception');
+  const after = useInviteClock().phase === 'after';
 
   return (
     <section id='seating' className='iv-sheet iv-paper-ivory px-6 pb-24 text-center'>
@@ -82,8 +84,17 @@ const SeatingSection = () => {
         data-iv='rise'
         className='iv-rise iv-serif mx-auto mt-5 block max-w-xs text-lg italic leading-snug text-[var(--iv-ink-soft)]'
       >
-        Every guest has a seat. A few tables up front are reserved for family and honoured guests;
-        everyone else is warmly welcome in the general seating behind them.
+        {after ? (
+          <>
+            Every guest had a seat. A few tables up front were reserved for family and honoured guests;
+            everyone else was warmly welcomed in the general seating behind them.
+          </>
+        ) : (
+          <>
+            Every guest has a seat. A few tables up front are reserved for family and honoured guests;
+            everyone else is warmly welcome in the general seating behind them.
+          </>
+        )}
       </span>
 
       {/* The plan: the couple's table at the head, the VIP tables before it. */}
@@ -210,8 +221,10 @@ const SeatingSection = () => {
             </li>
           ))}
         </ul>
+        {/* An open invitation to the day; hidden, not removed, once it has passed. */}
         <span
           data-iv='rise'
+          hidden={after}
           className='iv-rise iv-serif mx-auto mt-6 block max-w-xs text-lg italic leading-snug text-[var(--iv-ink-soft)]'
         >
           Not on this list? You&rsquo;re still invited. Please take any seat in the general seating.
