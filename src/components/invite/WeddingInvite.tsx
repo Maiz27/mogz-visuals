@@ -16,7 +16,7 @@ import GallerySection from './GallerySection';
 import SeatingSection from './SeatingSection';
 import ClosingSection from './ClosingSection';
 import BottomNav, { type NavSection } from './BottomNav';
-import { InviteClockProvider, PhasePreview } from './InviteClock';
+import { InviteClockProvider } from './InviteClock';
 import { MUSIC_SOURCES, useMusic } from './useMusic';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -295,7 +295,6 @@ const WeddingInvite = () => {
 
   return (
     <div ref={root} className='invite-root' data-open={isOpen || undefined}>
-      <PhasePreview />
       <main inert={!isOpen} tabIndex={-1} className='iv-col iv-page overflow-x-clip outline-none'>
         <InviteHero />
         <Countdown />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY, PHASES, PREVIEW_AT, isPhase, phaseAt } from './invitePhase';
+import { DAY, phaseAt } from './invitePhase';
 
 describe('phaseAt', () => {
   it('starts the day at the blessing, 10:00 in Juba', () => {
@@ -13,17 +13,5 @@ describe('phaseAt', () => {
     expect(phaseAt(DAY.reception)).toBe('reception');
     expect(phaseAt(DAY.end - 1)).toBe('reception');
     expect(phaseAt(DAY.end)).toBe('after');
-  });
-
-  it('previews each phase at a moment inside it', () => {
-    for (const phase of PHASES) expect(phaseAt(PREVIEW_AT[phase])).toBe(phase);
-  });
-});
-
-describe('isPhase', () => {
-  it('accepts only the four phases', () => {
-    expect(isPhase('after')).toBe(true);
-    expect(isPhase('later')).toBe(false);
-    expect(isPhase(null)).toBe(false);
   });
 });
