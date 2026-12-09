@@ -13,13 +13,13 @@ const TheDaySection = ({ ready }: { ready: boolean }) => (
     <div className='relative mx-auto mt-12 max-w-xs'>
       <span
         data-iv='timeline-line'
-        className='absolute bottom-16 left-[5.25rem] top-2 w-px origin-top bg-[#c5a15b]/70'
+        className='absolute bottom-8 left-[5.25rem] top-2 w-px origin-top bg-[#c5a15b]/70'
       />
       {INVITE.events.map((event) => (
         <div
           key={event.id}
           data-iv='rise'
-          className='iv-rise relative grid grid-cols-[4.5rem_1fr] gap-6 pb-10'
+          className='iv-rise relative grid grid-cols-[4.5rem_1fr] gap-6 pb-10 last:pb-0'
         >
           <span className='iv-caps pt-2.5 text-right text-[10px] text-[var(--iv-gold-light)]'>{event.time}</span>
           <div className='relative'>
@@ -30,9 +30,6 @@ const TheDaySection = ({ ready }: { ready: boolean }) => (
           </div>
         </div>
       ))}
-      <span data-iv='rise' className='iv-rise iv-serif block text-center italic text-[var(--iv-ivory-dim)]'>
-        More of the day&rsquo;s programme to follow
-      </span>
     </div>
   </section>
 );

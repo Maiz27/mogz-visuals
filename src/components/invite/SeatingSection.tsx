@@ -179,7 +179,7 @@ const SeatingSection = () => {
         )}
       </div>
 
-      {assigned.length > 0 ? (
+      {assigned.length > 0 && (
         <>
         <ul data-iv='rise' className='iv-rise mx-auto mt-6 max-w-sm text-left'>
           {assigned.map((t) => (
@@ -217,13 +217,6 @@ const SeatingSection = () => {
           Not on this list? You&rsquo;re still invited. Please take any seat in the general seating.
         </span>
         </>
-      ) : (
-        <span
-          data-iv='rise'
-          className='iv-rise iv-caps mx-auto mt-6 block max-w-xs text-[9px] leading-loose text-[var(--iv-ink-soft)]'
-        >
-          Table assignments will be shared closer to the day
-        </span>
       )}
     </section>
   );
