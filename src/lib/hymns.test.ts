@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { HYMNS } from './hymns';
+import { HYMNS, type HymnLine } from './hymns';
 
-const text = (line: string | { text: string }) => (typeof line === 'string' ? line : line.text);
+const text = (line: HymnLine) =>
+  typeof line === 'string' ? line : [line.text, line.echo?.text].filter(Boolean).join(' ');
 
 describe('HYMNS', () => {
   it('keeps the booklet order', () => {
@@ -32,12 +33,21 @@ describe('HYMNS', () => {
         for (const line of stanza.lines) expect(text(line)).not.toMatch(/\(\s*[0-9٠-٩]+\s*\)\s*$/);
   });
 
+  it('never writes a ×N repeat into the text', () => {
+    for (const hymn of HYMNS)
+      for (const stanza of hymn.stanzas)
+        for (const line of stanza.lines) expect(text(line)).not.toMatch(/[×x]\s*[0-9٠-٩]/);
+  });
+
   it('only repeats more than once', () => {
     for (const hymn of HYMNS)
       for (const stanza of hymn.stanzas) {
         if (stanza.times !== undefined) expect(stanza.times).toBeGreaterThan(1);
         for (const line of stanza.lines)
-          if (typeof line !== 'string') expect(line.times).toBeGreaterThan(1);
+          if (typeof line !== 'string') {
+            expect(line.times).toBeGreaterThan(1);
+            if (line.echo) expect(line.echo.times).toBeGreaterThan(1);
+          }
       }
   });
 });

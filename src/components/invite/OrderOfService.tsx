@@ -17,7 +17,13 @@ const Line = ({ line }: { line: HymnLine }) =>
     <p>{line}</p>
   ) : (
     <p>
-      {line.text} <Times n={line.times} />
+      {line.text}
+      {line.echo && (
+        <>
+          {' '}({line.echo.text} <Times n={line.echo.times} />)
+        </>
+      )}{' '}
+      <Times n={line.times} />
     </p>
   );
 

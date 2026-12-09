@@ -364,6 +364,17 @@ html:has(.iv-hymns[open]) {
   line-height: 1.9;
 }
 
+/* The site's global `p` rule sets its own size and tracking; lines take the stanza's. */
+.iv-lyrics > p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Tracking pulls apart Arabic's joined letters. */
+.iv-arabic > p {
+  letter-spacing: 0;
+}
+
 .iv-stanza-label {
   margin-bottom: 0.35rem;
   font-family: var(--font-invite-serif), serif;

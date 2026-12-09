@@ -4,9 +4,12 @@
  * follow along here instead.
  *
  * Repeats are data, never written into the text: `times` on a line repeats
- * that line, `times` on a stanza repeats the whole stanza.
+ * that line, `times` on a stanza repeats the whole stanza, and `echo` is a
+ * phrase closing the line that repeats on its own, set in brackets.
  */
-export type HymnLine = string | { text: string; times: number };
+export type Repeat = { text: string; times: number };
+
+export type HymnLine = string | (Repeat & { echo?: Repeat });
 
 export type Stanza = {
   /** e.g. Verse 1, Chorus; in the hymn's own language. */
@@ -168,21 +171,21 @@ export const HYMNS: Hymn[] = [
         label: '١',
         lines: [
           { text: 'بعرفك يا حبيب العمر لما تقابلت معاك وقلت لي انا معاك كل الزمن حتحميني', times: 2 },
-          { text: 'خليتني فيك انسان جديد (من البعاد بقيت قريب ×3)', times: 2 },
+          { text: 'خليتني فيك انسان جديد', echo: { text: 'من البعاد بقيت قريب', times: 3 }, times: 2 },
         ],
       },
       {
         label: '٢',
         lines: [
           { text: 'انت بس يا حبيب العمر بهدي ليك قلبي وباقي عمري كلو ليك اعيشه فيك يا يسوع', times: 2 },
-          { text: 'ما اروع الحب فيك (ما اجمل الحديث عنك ×3)', times: 2 },
+          { text: 'ما اروع الحب فيك', echo: { text: 'ما اجمل الحديث عنك', times: 3 }, times: 2 },
         ],
       },
       {
         label: '٣',
         lines: [
           { text: 'لكن خلاص آن الاوان اكيد حبيبي قريب وقلبي ما بيرضى الصبر مشتاق شديد للحبيب', times: 2 },
-          { text: 'ده يسوع حبيب العمر (وجدت فيه كل الصفات ×3)', times: 2 },
+          { text: 'ده يسوع حبيب العمر', echo: { text: 'وجدت فيه كل الصفات', times: 3 }, times: 2 },
         ],
       },
     ],
