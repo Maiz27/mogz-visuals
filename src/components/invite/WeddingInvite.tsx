@@ -300,7 +300,7 @@ const WeddingInvite = () => {
         <StorySection />
         <SaveTheDate />
         <VenuesSection />
-        <TheDaySection />
+        <TheDaySection ready={isOpen} />
         <DressCodeSection />
         <GallerySection />
         <SeatingSection />

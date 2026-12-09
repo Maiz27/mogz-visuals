@@ -1,8 +1,12 @@
 import SectionTitle from './SectionTitle';
+import OrderOfService from './OrderOfService';
 import { INVITE } from '@/lib/invite';
 
-/** The programme as a gold timeline that draws down as it scrolls. */
-const TheDaySection = () => (
+/**
+ * The programme as a gold timeline that draws down as it scrolls. The blessing
+ * opens its order of service once the card is `ready` (open).
+ */
+const TheDaySection = ({ ready }: { ready: boolean }) => (
   <section id='day' className='iv-sheet iv-paper-green px-6 pb-24'>
     <SectionTitle eyebrow='The order of the day' title='The Day' tone='dark' />
 
@@ -22,6 +26,7 @@ const TheDaySection = () => (
             <span className='absolute -left-[calc(0.75rem+4.5px)] top-3 size-2.5 rounded-full border border-[#c5a15b] bg-[var(--iv-green)]' />
             <h3 className='iv-serif text-[1.6rem] leading-tight'>{event.label}</h3>
             <span className='iv-serif block italic text-[var(--iv-ivory-dim)]'>{event.venue}</span>
+            {event.id === 'blessing' && <OrderOfService ready={ready} />}
           </div>
         </div>
       ))}

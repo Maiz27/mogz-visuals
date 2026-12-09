@@ -305,6 +305,112 @@ html:has(.invite-root:not([data-open])) {
   animation: iv-tick 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Order of service: a sheet that rises over the card, its hymns opening one at a time. */
+
+.iv-hymns {
+  inset: auto 0 0;
+  width: min(100%, 480px);
+  max-width: none;
+  max-height: min(88dvh, 52rem);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid rgb(197 161 91 / 0.8);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -24px 60px rgb(0 0 0 / 0.45);
+}
+
+.iv-hymns[open] {
+  display: flex;
+  flex-direction: column;
+  animation: iv-sheet-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.iv-hymns::backdrop {
+  background: rgb(26 6 13 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+html:has(.iv-hymns[open]) {
+  overflow: hidden;
+}
+
+.iv-hymn summary {
+  list-style: none;
+}
+
+.iv-hymn summary::-webkit-details-marker {
+  display: none;
+}
+
+.iv-arabic {
+  font-family: var(--font-invite-arabic), var(--font-invite-serif), serif;
+}
+
+.iv-lyrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  text-align: center;
+  font-family: var(--font-invite-serif), serif;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.iv-lyrics.iv-arabic {
+  font-family: var(--font-invite-arabic), var(--font-invite-serif), serif;
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+.iv-stanza-label {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-invite-serif), serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--iv-gold-ink);
+}
+
+.iv-arabic .iv-stanza-label {
+  font-family: var(--font-invite-arabic), serif;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+/* A repeat count: small gold figures after the line, or under a whole stanza. */
+.iv-times {
+  display: inline-block;
+  padding-inline: 0.2em;
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--iv-gold-ink);
+}
+
+.iv-stanza-times {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.iv-stanza-times::before,
+.iv-stanza-times::after {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: rgb(197 161 91 / 0.6);
+}
+
+@keyframes iv-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 /* Date tag: an ivory card with notched corners. */
 .iv-tag {
   --notch: 14px;
@@ -433,7 +539,8 @@ html:has(.invite-root:not([data-open])) {
 
   .iv-cue,
   .iv-hint,
-  .iv-tick {
+  .iv-tick,
+  .iv-hymns[open] {
     animation: none;
   }
 }
