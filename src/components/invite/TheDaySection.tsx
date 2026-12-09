@@ -2,7 +2,7 @@
 
 import SectionTitle from './SectionTitle';
 import OrderOfService from './OrderOfService';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 /**
@@ -11,7 +11,7 @@ import { INVITE } from '@/lib/invite';
  * the card is `ready` (open).
  */
 const TheDaySection = ({ ready }: { ready: boolean }) => {
-  const { phase } = useInviteClock();
+  const phase = usePhase();
 
   return (
     <section id='day' className='iv-sheet iv-paper-green px-6 pb-24'>

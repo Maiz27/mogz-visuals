@@ -16,7 +16,7 @@ import GallerySection from './GallerySection';
 import SeatingSection from './SeatingSection';
 import ClosingSection from './ClosingSection';
 import BottomNav, { type NavSection } from './BottomNav';
-import { InviteClockProvider } from './InviteClock';
+import { InviteClockProvider, usePhase } from './InviteClock';
 import { MUSIC_SOURCES, useMusic } from './useMusic';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -292,6 +292,14 @@ const WeddingInvite = () => {
     },
     { scope: root, dependencies: [isOpen] },
   );
+
+  // A new phase changes what some sections hold, and so their heights: the
+  // triggers below them, the pinned film strip among them, are measured again.
+  // The tweens themselves stay as they are.
+  const phase = usePhase();
+  useEffect(() => {
+    if (isOpen) ScrollTrigger.refresh();
+  }, [isOpen, phase]);
 
   return (
     <div ref={root} className='invite-root' data-open={isOpen || undefined}>

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 const divider = '/imgs/wedding/divider.webp';
@@ -9,7 +9,7 @@ const divider = '/imgs/wedding/divider.webp';
 /** The couple's portrait with the invitation printed over it, waiting beneath the envelope. */
 const InviteHero = () => {
   const [firstName, secondName] = INVITE.couple.short;
-  const { phase } = useInviteClock();
+  const phase = usePhase();
   // Padded so the reveal mask never trims the script's swashes and descenders.
   const nameClass = 'iv-write iv-gold -mx-[0.3em] -my-[0.35em] inline-block px-[0.3em] py-[0.35em]';
 

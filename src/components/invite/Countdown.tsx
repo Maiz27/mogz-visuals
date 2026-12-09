@@ -1,7 +1,7 @@
 'use client';
 
 import SectionTitle from './SectionTitle';
-import { useInviteClock } from './InviteClock';
+import { useNow, usePhase } from './InviteClock';
 import { DAY } from '@/lib/invitePhase';
 import { INVITE } from '@/lib/invite';
 
@@ -20,7 +20,8 @@ const reception = INVITE.events.find((e) => e.id === 'reception');
  * On the day it says what is under way; after it, it counts up from the vows.
  */
 const Countdown = () => {
-  const { now, phase } = useInviteClock();
+  const now = useNow();
+  const phase = usePhase();
   const after = phase === 'after';
   const today = phase === 'blessing' || phase === 'reception';
   // Only the client knows the time; render placeholders until it does.
@@ -35,11 +36,12 @@ const Countdown = () => {
       />
       <div data-iv='rise' className='iv-rise mt-10' role='timer' aria-live='off'>
         {today ? (
-          <p className='iv-serif text-center text-xl italic leading-snug text-[var(--iv-ivory-dim)]'>
+          // Spans, not paragraphs: the site's global `p` rule would override the size.
+          <span className='iv-serif block text-center text-xl italic leading-snug text-[var(--iv-ivory-dim)]'>
             {phase === 'blessing'
               ? `The blessing is under way at ${blessing?.venue}.`
               : `The reception is under way at ${reception?.venue}.`}
-          </p>
+          </span>
         ) : (
           <>
             <div className='grid grid-cols-4 gap-3'>
@@ -61,9 +63,9 @@ const Countdown = () => {
               })}
             </div>
             {after && (
-              <p className='iv-serif mt-8 text-center text-lg italic text-[var(--iv-ivory-dim)]'>
+              <span className='iv-serif mt-8 block text-center text-lg italic text-[var(--iv-ivory-dim)]'>
                 and counting, since {INVITE.date.long}
-              </p>
+              </span>
             )}
           </>
         )}

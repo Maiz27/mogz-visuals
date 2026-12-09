@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import SectionTitle from './SectionTitle';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 const PHOTOS = [
@@ -18,7 +18,7 @@ const PHOTOS = [
  * no longer waits on it.
  */
 const GallerySection = () => {
-  const after = useInviteClock().phase === 'after';
+  const after = usePhase() === 'after';
 
   return (
     <section className='iv-sheet iv-paper-burgundy pb-20'>

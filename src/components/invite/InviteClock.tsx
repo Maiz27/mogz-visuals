@@ -3,15 +3,16 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { phaseAt, type Phase } from '@/lib/invitePhase';
 
-type Clock = {
-  /** Now; null until the client knows the time. */
-  now: number | null;
-  phase: Phase;
-};
+// Kept apart so only what shows the time renders every second; the rest of
+// the card renders again only when the phase moves on.
+const NowContext = createContext<number | null>(null);
+const PhaseContext = createContext<Phase>('before');
 
-const ClockContext = createContext<Clock>({ now: null, phase: 'before' });
+/** Now, ticking each second; null until the client knows the time. */
+export const useNow = () => useContext(NowContext);
 
-export const useInviteClock = () => useContext(ClockContext);
+/** Where the wedding day stands. */
+export const usePhase = () => useContext(PhaseContext);
 
 /** One ticking clock for the whole card, so every part agrees on where the day stands. */
 export const InviteClockProvider = ({ children }: { children: ReactNode }) => {
@@ -25,5 +26,9 @@ export const InviteClockProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const phase = now === null ? 'before' : phaseAt(now);
-  return <ClockContext.Provider value={{ now, phase }}>{children}</ClockContext.Provider>;
+  return (
+    <PhaseContext.Provider value={phase}>
+      <NowContext.Provider value={now}>{children}</NowContext.Provider>
+    </PhaseContext.Provider>
+  );
 };

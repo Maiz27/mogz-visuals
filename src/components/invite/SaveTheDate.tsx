@@ -3,7 +3,7 @@
 import SectionTitle from './SectionTitle';
 import WaxSeal from './WaxSeal';
 import AddToCalendar from './AddToCalendar';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 /**
@@ -11,7 +11,7 @@ import { INVITE } from '@/lib/invite';
  * the day has passed, the tag stays as a keepsake and the calendar goes.
  */
 const SaveTheDate = () => {
-  const { phase } = useInviteClock();
+  const phase = usePhase();
   const after = phase === 'after';
 
   return (

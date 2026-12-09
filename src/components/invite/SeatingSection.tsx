@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import SectionTitle from './SectionTitle';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE, VIP_TABLES, type VipTable } from '@/lib/invite';
 
 const CHAIRS = Array.from({ length: 8 }, (_, i) => {
@@ -75,7 +75,7 @@ const SeatingSection = () => {
   // Listed by number, whichever half the table is on.
   const assigned = VIP_TABLES.filter((t) => t.reservedFor).sort((a, b) => a.number - b.number);
   const reception = INVITE.events.find((e) => e.id === 'reception');
-  const after = useInviteClock().phase === 'after';
+  const after = usePhase() === 'after';
 
   return (
     <section id='seating' className='iv-sheet iv-paper-ivory px-6 pb-24 text-center'>

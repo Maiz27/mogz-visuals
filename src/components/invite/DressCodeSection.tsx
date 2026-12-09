@@ -2,14 +2,14 @@
 
 import Image from 'next/image';
 import SectionTitle from './SectionTitle';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 const leaf = '/imgs/wedding/ornament-leaf.webp';
 
 /** The theme guests dress to. The couple set no colours, so guests are free to choose their own. */
 const DressCodeSection = () => {
-  const after = useInviteClock().phase === 'after';
+  const after = usePhase() === 'after';
 
   return (
     <section className='iv-sheet iv-paper-ivory relative overflow-hidden px-6 pb-24 text-center'>

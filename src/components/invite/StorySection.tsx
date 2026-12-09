@@ -2,12 +2,12 @@
 
 import Image from 'next/image';
 import SectionTitle from './SectionTitle';
-import { useInviteClock } from './InviteClock';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 /** The couple's portrait, developing inside a gold wreath as it scrolls in. */
 const StorySection = () => {
-  const after = useInviteClock().phase === 'after';
+  const after = usePhase() === 'after';
 
   return (
     <section className='iv-sheet iv-paper-ivory px-6 pb-24 text-center'>
