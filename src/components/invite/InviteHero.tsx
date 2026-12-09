@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { usePhase } from './InviteClock';
 import { INVITE } from '@/lib/invite';
 
 const divider = '/imgs/wedding/divider.webp';
@@ -6,6 +9,7 @@ const divider = '/imgs/wedding/divider.webp';
 /** The couple's portrait with the invitation printed over it, waiting beneath the envelope. */
 const InviteHero = () => {
   const [firstName, secondName] = INVITE.couple.short;
+  const phase = usePhase();
   // Padded so the reveal mask never trims the script's swashes and descenders.
   const nameClass = 'iv-write iv-gold -mx-[0.3em] -my-[0.35em] inline-block px-[0.3em] py-[0.35em]';
 
@@ -58,7 +62,9 @@ const InviteHero = () => {
           data-iv='hero-rise'
           className='iv-rise iv-serif mt-2 block max-w-[17rem] text-lg italic leading-snug opacity-90'
         >
-          joyfully invite you to be part of their wedding celebration
+          {phase === 'after'
+            ? 'were joined in marriage, with thanks to all who celebrated with them'
+            : 'joyfully invite you to be part of their wedding celebration'}
         </span>
 
         <div data-iv='hero-rise' className='iv-rise mt-5 flex flex-col items-center gap-2'>
